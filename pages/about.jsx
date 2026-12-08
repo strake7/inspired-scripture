@@ -137,7 +137,9 @@ export default function About() {
                   lessons. Based upon Paul's teachings, these studies adopt both
                   a historical and simultaneous allegorical approach to the Old
                   Testament wherever possible (Gal. 4:24). These studies also
-                  quote from the New American Standard Bible.
+                  quote from the New American Standard Bible. This website
+                  contains over 700 Bible chapters and over 7,000 pages of
+                  studies and commentaries that are free for you to use.
                 </p>
                 <p className="mb-0">
                   <Link href="/#bible-studies">
