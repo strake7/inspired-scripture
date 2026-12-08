@@ -37,3 +37,40 @@ jobs:
         run: pnpm test
       - name: Lint
         run: pnpm lint
+
+  # Approves and merges Dependabot's weekly minor-and-patch group once the
+  # build job (tests and lint) has passed. Next.js, React and every major
+  # update are left out of that group, so they always wait for a human.
+  dependabot-auto-merge:
+    needs: build
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+      - name: Approve and merge grouped minor and patch updates
+        if: steps.metadata.outputs.dependency-group == 'minor-and-patch' && steps.metadata.outputs.update-type != 'version-update:semver-major'
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          DEPENDENCY_NAMES: ${{ steps.metadata.outputs.dependency-names }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Belt and braces: never auto-merge Next.js or React.
+          for name in $(echo "$DEPENDENCY_NAMES" | tr ',' ' '); do
+            case "$name" in
+              next|eslint-config-next|react|react-dom)
+                echo "$name needs a human review; skipping auto-merge."
+                exit 0
+                ;;
+            esac
+          done
+          gh pr review --approve "$PR_URL"
+          # Wait for any other required checks (such as Cloudflare Pages) when
+          # auto-merge is allowed; otherwise merge now that tests and lint passed.
+          gh pr merge --auto --squash "$PR_URL" || gh pr merge --squash "$PR_URL"
