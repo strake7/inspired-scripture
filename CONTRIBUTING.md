@@ -59,4 +59,4 @@ The `--self-contained` flag is critical for preserving embedded media. Studies a
 
 ## Deployment
 
-Deployments are automatically triggered on merge to `master` via Netlify.
+Deployments are automatically triggered on merge to `master` via Cloudflare.
