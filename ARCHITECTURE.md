@@ -9,7 +9,7 @@ you are in the right place.
 Inspired Scripture is a **statically exported Next.js site** that publishes
 Bible study commentaries by John Edson. There is no server at runtime — the
 build reads ~700 HTML study files and two YAML metadata files, generates static
-HTML for every route, and the result is deployed to Netlify.
+HTML for every route, and the result is deployed to Cloudflare.
 
 The core data flow is:
 

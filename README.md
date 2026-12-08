@@ -1,4 +1,4 @@
-Source code for [inspiredscripture.com](https://inspiredscripture.com/) — a static site publishing John Edson's Bible study commentaries, built with Next.js and deployed on Netlify.
+Source code for [inspiredscripture.com](https://inspiredscripture.com/) — a static site publishing John Edson's Bible study commentaries, built with Next.js and deployed on Cloudflare.
 
 ## Quick Start
 
