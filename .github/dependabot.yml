@@ -11,6 +11,11 @@ updates:
       time: "06:00"
       timezone: America/Los_Angeles
     open-pull-requests-limit: 5
+    # Wait before taking a new release, so a bad or compromised version has
+    # time to be caught and pulled. Security updates are never delayed.
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     commit-message:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
@@ -47,6 +52,8 @@ updates:
       day: monday
       time: "06:00"
       timezone: America/Los_Angeles
+    cooldown:
+      default-days: 3
     commit-message:
       prefix: ci(deps)
     groups:
