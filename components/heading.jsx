@@ -6,7 +6,7 @@ import { Col, Container, Row } from 'react-bootstrap'
 // not push the content down.
 export default function Heading({ children, band = false, lead }) {
   if (!band) {
-    return <h1>{children}</h1>
+    return <h1 className="page-title display-6 mb-3">{children}</h1>
   }
 
   return (
@@ -14,7 +14,7 @@ export default function Heading({ children, band = false, lead }) {
       <Container>
         <Row>
           <Col lg={8}>
-            <h1 className="display-4 mb-3">{children}</h1>
+            <h1 className="page-title display-4 mb-3">{children}</h1>
             {lead && <p className="lead mb-0">{lead}</p>}
           </Col>
         </Row>
