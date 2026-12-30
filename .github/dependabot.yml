@@ -20,26 +20,11 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
     groups:
-      # Next.js and React move together and always wait for a human review.
-      next-and-react:
-        applies-to: version-updates
-        patterns:
-          - next
-          - eslint-config-next
-          - react
-          - react-dom
-        update-types:
-          - minor
-          - patch
-      # Everything else that is minor or patch lands in one weekly PR, which
-      # the Gated workflow approves and merges once tests and lint pass.
+      # Every minor and patch update lands in one weekly PR. The Gated workflow
+      # merges it once tests and lint pass, unless it includes Next.js or React,
+      # which wait for a human review.
       minor-and-patch:
         applies-to: version-updates
-        exclude-patterns:
-          - next
-          - eslint-config-next
-          - react
-          - react-dom
         update-types:
           - minor
           - patch
@@ -52,12 +37,6 @@ updates:
         update-types:
           - major
     # Other major updates are not grouped, so each one gets a PR of its own.
-    ignore:
-      # Stay on Babel 7. While 8.x is the newest release, Dependabot leaves
-      # Babel out of the minor-and-patch group and opens a PR per package.
-      - dependency-name: "@babel/*"
-        update-types:
-          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
