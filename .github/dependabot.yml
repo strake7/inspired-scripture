@@ -20,11 +20,26 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
     groups:
-      # Every minor and patch update lands in one weekly PR. The Gated workflow
-      # merges it once tests and lint pass, unless it includes Next.js or React,
-      # which wait for a human review.
+      # Next.js and React move together and always wait for a human review.
+      next-and-react:
+        applies-to: version-updates
+        patterns:
+          - next
+          - eslint-config-next
+          - react
+          - react-dom
+        update-types:
+          - minor
+          - patch
+      # Everything else that is minor or patch lands in one weekly PR, which
+      # the Gated workflow approves and merges once tests and lint pass.
       minor-and-patch:
         applies-to: version-updates
+        exclude-patterns:
+          - next
+          - eslint-config-next
+          - react
+          - react-dom
         update-types:
           - minor
           - patch
