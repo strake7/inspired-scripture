@@ -52,6 +52,12 @@ updates:
         update-types:
           - major
     # Other major updates are not grouped, so each one gets a PR of its own.
+    ignore:
+      # Stay on Babel 7. While 8.x is the newest release, Dependabot leaves
+      # Babel out of the minor-and-patch group and opens a PR per package.
+      - dependency-name: "@babel/*"
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
